@@ -23,6 +23,7 @@
       <div class="barra-in">
         <p class="marca"><span class="marca-sello" aria-hidden="true">⇢</span> Automatización de facturas</p>
         <nav class="barra-enlaces" aria-label="Enlaces del proyecto">
+          <a id="enlace-portafolio" href="https://matiasormeno.com.ar/">Matías Ariel Ormeño · portafolio</a>
           <a id="enlace-flujo" href="#" download="facturas.json">Flujo (JSON)</a>
           <a id="enlace-repo" href="#" rel="noopener noreferrer">Código</a>
           <button id="tema" type="button" class="boton-chico">Claro / oscuro</button>
@@ -34,11 +35,11 @@
       <section class="portada" aria-labelledby="t-portada">
         <p class="sello">Datos ficticios</p>
         <h1 id="t-portada">Automatización de facturas con n8n</h1>
-        <p class="bajada">Una factura entra por un webhook. El flujo la revisa con nueve controles y decide: <strong>aprobada</strong>, o <strong>con errores</strong> y un borrador de aviso al proveedor.</p>
+        <p class="bajada">Una factura llega por webhook; n8n la valida con nueve controles y responde: <strong>aprobada</strong>, o <strong>con errores</strong> y un borrador de aviso al proveedor. Pruebe la factura 11: tiene tres errores.</p>
         <ul class="cifras" aria-label="Datos del flujo">
-          <li><strong>6</strong> nodos</li>
+          <li><strong>12</strong> facturas de prueba</li>
+          <li><strong id="cifra-coinciden">—</strong> respuestas de n8n coinciden con esta página</li>
           <li><strong>9</strong> controles</li>
-          <li><strong>0</strong> credenciales ni servicios externos</li>
         </ul>
         <p class="hecho-con"><a href="https://n8n.io" rel="noopener noreferrer" class="chip-n8n"><span class="punto-n8n" aria-hidden="true"></span>Hecho con n8n</a> <span>El flujo se importa en n8n; esta página corre la misma validación en su navegador.</span></p>
       </section>
@@ -72,7 +73,7 @@
       </section>
 
       <section class="resultado-sec" aria-labelledby="t-res">
-        <h2 id="t-res">3. Resultado</h2>
+        <h2 id="t-res" tabindex="-1">3. Resultado</h2>
         <div id="resultado" class="resultado"></div>
         <p id="estado-vivo" class="solo-lectores" role="status" aria-live="polite"></p>
       </section>

@@ -1,7 +1,8 @@
 import "./estilos.css";
 import { dibujarDiagrama, type Diagrama } from "./diagrama.ts";
 import { h, vaciar } from "./dom.ts";
-import { fechaCorta, hoyArgentina, importe } from "./formato.ts";
+import { coincide, contarCoincidencias, type EjecucionReal } from "./coincidencias.ts";
+import { fechaCorta, fechaHoraArgentina, hoyArgentina, importe } from "./formato.ts";
 import { recorrer, type Flujo, type Paso } from "./recorrido.ts";
 import { procesarFactura, type Factura, type Respuesta } from "./validar.ts";
 import flujoJson from "../workflows/facturas.json";
@@ -25,12 +26,6 @@ interface Ejemplo extends EntradaIndice {
   numero: string;
   datos: Factura;
 }
-interface EjecucionReal {
-  archivo: string;
-  http: number;
-  milisegundos: number;
-  respuesta: Respuesta;
-}
 interface EjecucionesReales {
   estado: "realizadas" | "pendiente";
   fecha: string | null;
@@ -53,7 +48,8 @@ const reales = realesJson as unknown as EjecucionesReales;
 
 const registro = new Set<string>();
 const ultimas = new Map<string, Respuesta>();
-let seleccion = 0;
+let seleccion = ejemplos.findIndex((e) => e.numero === "11");
+if (seleccion < 0) seleccion = 0;
 let marca = 0;
 let diagrama: Diagrama | null = null;
 let marcas = { visitados: new Set<string>(), activo: null as string | null, aristas: new Set<string>() };
@@ -119,6 +115,7 @@ function pintarFicha(): void {
   ficha.appendChild(h("table", { class: "tabla-iva" }, h("caption", {}, "IVA por alícuota ($)"),
     h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Alícuota"), h("th", { scope: "col", class: "num" }, "Base"), h("th", { scope: "col", class: "num" }, "IVA"))), cuerpo));
   ficha.appendChild(h("p", { class: "total" }, h("span", {}, "Total"), h("strong", { class: "num" }, `$ ${importe(f.total)}`)));
+  ficha.appendChild(h("p", { class: "nota" }, "Se admite 1 centavo de diferencia porque el IVA se redondea por alícuota."));
   ficha.appendChild(h("details", { class: "json" }, h("summary", {}, "Ver el JSON que recibe el webhook"), h("pre", {}, JSON.stringify(f, null, 2))));
 }
 
@@ -214,6 +211,7 @@ function ejecutar(): void {
     const paso = pasos[i];
     if (paso === undefined) {
       pintarResultado(r);
+      irAlResultado(); // recién ahora la sección tiene su alto final; antes la página no llegaría hasta ahí
       $("estado-vivo").textContent = `${r.comprobante ?? "Factura"}: ${etiquetaEstado(r).texto}.`;
       return;
     }
@@ -223,6 +221,13 @@ function ejecutar(): void {
     else window.setTimeout(() => mostrar(i + 1), 420);
   };
   mostrar(0);
+}
+
+/** Lleva la vista a «3. Resultado» y mueve el foco a su encabezado (sin animación si se pidió reducirla). */
+function irAlResultado(): void {
+  const t = $("t-res");
+  t.scrollIntoView({ behavior: reducido() ? "auto" : "smooth", block: "start" });
+  t.focus({ preventScroll: true });
 }
 
 function ejecutarTodas(): void {
@@ -244,6 +249,8 @@ function ejecutarTodas(): void {
 
 // ---------- Ejecuciones reales ----------
 
+const leerEjemplo = (archivo: string): Factura | undefined => ejemplos.find((e) => e.archivo === archivo)?.datos;
+
 function pintarReales(): void {
   const meta = $("reales-meta");
   const cuerpo = $("reales-cuerpo");
@@ -252,13 +259,14 @@ function pintarReales(): void {
     meta.textContent = "Todavía no hay ejecuciones reales registradas.";
     return;
   }
-  meta.textContent = `Ejecutadas el ${reales.fecha ?? "—"} contra n8n ${reales.n8n ?? "—"} (Node ${reales.node ?? "—"}), ${reales.entorno}. Cada fila es la respuesta que devolvió el webhook; la última columna la compara con la validación de esta página.`;
+  meta.textContent = `Ejecutadas el ${reales.fecha === null ? "—" : fechaHoraArgentina(reales.fecha)} contra n8n ${reales.n8n ?? "—"} local, con Node ${(reales.node ?? "—").replace(/^v(\d+).*/, "$1")}. Cada fila es la respuesta que devolvió el webhook; la última columna la compara con la validación de esta página.`;
   const previas = new Set<string>();
+  const hoyReal = reales.hoy ?? hoyArgentina();
+  const { total, coinciden } = contarCoincidencias(reales.ejecuciones, leerEjemplo, hoyReal);
+  $("cifra-coinciden").textContent = `${coinciden} de ${total}`;
   for (const x of reales.ejecuciones) {
     const ej = ejemplos.find((e) => e.archivo === x.archivo);
-    const local = procesarFactura(ej?.datos, { hoy: reales.hoy ?? hoyArgentina(), registradas: previas });
-    if (local.estado === "aprobada" && local.clave !== null) previas.add(local.clave);
-    const coincide = JSON.stringify(local) === JSON.stringify(x.respuesta);
+    const coincidio = coincide(x, previas, leerEjemplo, hoyReal);
     const e1 = etiquetaEstado(x.respuesta);
     cuerpo.appendChild(
       h("tr", {},
@@ -267,7 +275,7 @@ function pintarReales(): void {
         h("td", { "data-rotulo": "Resultado" }, h("span", { class: `etiqueta ${e1.clase}` }, e1.texto)),
         h("td", { "data-rotulo": "Errores" }, x.respuesta.errores.length === 0 ? "—" : x.respuesta.errores.map((er) => er.codigo).join(", ")),
         h("td", { "data-rotulo": "HTTP · tiempo", class: "num" }, `${x.http} · ${x.milisegundos} ms`),
-        h("td", { "data-rotulo": "Coincide" }, coincide ? "Sí" : "No")),
+        h("td", { "data-rotulo": "Coincide" }, coincidio ? "Sí" : "No")),
     );
   }
 }
