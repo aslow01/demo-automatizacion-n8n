@@ -1,0 +1,1004 @@
+{
+  "estado": "realizadas",
+  "fecha": "2026-12-09T20:03:06.577Z",
+  "hoy": "2026-12-09",
+  "n8n": "2.50.8",
+  "node": "v24.18.0",
+  "entorno": "n8n 2.50.8 local, solo en 127.0.0.1, con Node 24",
+  "endpoint": "http://127.0.0.1:5678/webhook/factura",
+  "ejecuciones": [
+    {
+      "archivo": "01-aprobada-a-21.json",
+      "http": 200,
+      "milisegundos": 188,
+      "respuesta": {
+        "estado": "aprobada",
+        "comprobante": "Factura A 0001-00001001",
+        "emisor": "Tornillos de Mentira S.R.L.",
+        "clave": "30700000016-00001-00001001",
+        "controles": [
+          {
+            "codigo": "estructura",
+            "titulo": "Estructura y tipos de datos",
+            "resultado": "ok",
+            "detalle": "Los campos están completos y con el tipo esperado."
+          },
+          {
+            "codigo": "cuit_emisor",
+            "titulo": "CUIT del emisor",
+            "resultado": "ok",
+            "detalle": "El CUIT 30-70000001-6 es válido."
+          },
+          {
+            "codigo": "cuit_receptor",
+            "titulo": "CUIT del receptor",
+            "resultado": "ok",
+            "detalle": "El CUIT 30-70000010-5 es válido."
+          },
+          {
+            "codigo": "comprobante",
+            "titulo": "Tipo, punto de venta y número",
+            "resultado": "ok",
+            "detalle": "Comprobante Factura A 0001-00001001."
+          },
+          {
+            "codigo": "alicuotas",
+            "titulo": "Alícuotas de IVA permitidas",
+            "resultado": "ok",
+            "detalle": "Todas las alícuotas son 21 %, 10,5 % o 27 %."
+          },
+          {
+            "codigo": "iva_calculo",
+            "titulo": "IVA coherente con el neto",
+            "resultado": "ok",
+            "detalle": "Las bases suman el neto y cada importe de IVA corresponde a su alícuota."
+          },
+          {
+            "codigo": "total",
+            "titulo": "Neto + IVA = total",
+            "resultado": "ok",
+            "detalle": "Neto $ 125.000,00 + IVA $ 26.250,00 = $ 151.250,00."
+          },
+          {
+            "codigo": "fecha",
+            "titulo": "Fecha no futura",
+            "resultado": "ok",
+            "detalle": "La fecha 2026-11-03 no es futura."
+          },
+          {
+            "codigo": "duplicado",
+            "titulo": "Factura no duplicada",
+            "resultado": "ok",
+            "detalle": "No hay otra factura aprobada con el mismo CUIT, punto de venta y número."
+          }
+        ],
+        "errores": [],
+        "aviso": null,
+        "accion": "Factura registrada para el pago (simulado: no hay sistema contable conectado)."
+      }
+    },
+    {
+      "archivo": "02-aprobada-a-dos-alicuotas.json",
+      "http": 200,
+      "milisegundos": 50,
+      "respuesta": {
+        "estado": "aprobada",
+        "comprobante": "Factura A 0002-00004580",
+        "emisor": "Imprenta Ejemplo S.A.",
+        "clave": "30700000024-00002-00004580",
+        "controles": [
+          {
+            "codigo": "estructura",
+            "titulo": "Estructura y tipos de datos",
+            "resultado": "ok",
+            "detalle": "Los campos están completos y con el tipo esperado."
+          },
+          {
+            "codigo": "cuit_emisor",
+            "titulo": "CUIT del emisor",
+            "resultado": "ok",
+            "detalle": "El CUIT 30-70000002-4 es válido."
+          },
+          {
+            "codigo": "cuit_receptor",
+            "titulo": "CUIT del receptor",
+            "resultado": "ok",
+            "detalle": "El CUIT 30-70000010-5 es válido."
+          },
+          {
+            "codigo": "comprobante",
+            "titulo": "Tipo, punto de venta y número",
+            "resultado": "ok",
+            "detalle": "Comprobante Factura A 0002-00004580."
+          },
+          {
+            "codigo": "alicuotas",
+            "titulo": "Alícuotas de IVA permitidas",
+            "resultado": "ok",
+            "detalle": "Todas las alícuotas son 21 %, 10,5 % o 27 %."
+          },
+          {
+            "codigo": "iva_calculo",
+            "titulo": "IVA coherente con el neto",
+            "resultado": "ok",
+            "detalle": "Las bases suman el neto y cada importe de IVA corresponde a su alícuota."
+          },
+          {
+            "codigo": "total",
+            "titulo": "Neto + IVA = total",
+            "resultado": "ok",
+            "detalle": "Neto $ 100.000,00 + IVA $ 18.900,00 = $ 118.900,00."
+          },
+          {
+            "codigo": "fecha",
+            "titulo": "Fecha no futura",
+            "resultado": "ok",
+            "detalle": "La fecha 2026-11-10 no es futura."
+          },
+          {
+            "codigo": "duplicado",
+            "titulo": "Factura no duplicada",
+            "resultado": "ok",
+            "detalle": "No hay otra factura aprobada con el mismo CUIT, punto de venta y número."
+          }
+        ],
+        "errores": [],
+        "aviso": null,
+        "accion": "Factura registrada para el pago (simulado: no hay sistema contable conectado)."
+      }
+    },
+    {
+      "archivo": "03-aprobada-a-27.json",
+      "http": 200,
+      "milisegundos": 45,
+      "respuesta": {
+        "estado": "aprobada",
+        "comprobante": "Factura A 0004-00000233",
+        "emisor": "Transportes Demo del Sur S.R.L.",
+        "clave": "30700000032-00004-00000233",
+        "controles": [
+          {
+            "codigo": "estructura",
+            "titulo": "Estructura y tipos de datos",
+            "resultado": "ok",
+            "detalle": "Los campos están completos y con el tipo esperado."
+          },
+          {
+            "codigo": "cuit_emisor",
+            "titulo": "CUIT del emisor",
+            "resultado": "ok",
+            "detalle": "El CUIT 30-70000003-2 es válido."
+          },
+          {
+            "codigo": "cuit_receptor",
+            "titulo": "CUIT del receptor",
+            "resultado": "ok",
+            "detalle": "El CUIT 30-70000010-5 es válido."
+          },
+          {
+            "codigo": "comprobante",
+            "titulo": "Tipo, punto de venta y número",
+            "resultado": "ok",
+            "detalle": "Comprobante Factura A 0004-00000233."
+          },
+          {
+            "codigo": "alicuotas",
+            "titulo": "Alícuotas de IVA permitidas",
+            "resultado": "ok",
+            "detalle": "Todas las alícuotas son 21 %, 10,5 % o 27 %."
+          },
+          {
+            "codigo": "iva_calculo",
+            "titulo": "IVA coherente con el neto",
+            "resultado": "ok",
+            "detalle": "Las bases suman el neto y cada importe de IVA corresponde a su alícuota."
+          },
+          {
+            "codigo": "total",
+            "titulo": "Neto + IVA = total",
+            "resultado": "ok",
+            "detalle": "Neto $ 45.000,00 + IVA $ 12.150,00 = $ 57.150,00."
+          },
+          {
+            "codigo": "fecha",
+            "titulo": "Fecha no futura",
+            "resultado": "ok",
+            "detalle": "La fecha 2026-11-14 no es futura."
+          },
+          {
+            "codigo": "duplicado",
+            "titulo": "Factura no duplicada",
+            "resultado": "ok",
+            "detalle": "No hay otra factura aprobada con el mismo CUIT, punto de venta y número."
+          }
+        ],
+        "errores": [],
+        "aviso": null,
+        "accion": "Factura registrada para el pago (simulado: no hay sistema contable conectado)."
+      }
+    },
+    {
+      "archivo": "04-aprobada-c.json",
+      "http": 200,
+      "milisegundos": 48,
+      "respuesta": {
+        "estado": "aprobada",
+        "comprobante": "Factura C 0001-00000058",
+        "emisor": "Juana Ejemplo (diseño gráfico)",
+        "clave": "20123456786-00001-00000058",
+        "controles": [
+          {
+            "codigo": "estructura",
+            "titulo": "Estructura y tipos de datos",
+            "resultado": "ok",
+            "detalle": "Los campos están completos y con el tipo esperado."
+          },
+          {
+            "codigo": "cuit_emisor",
+            "titulo": "CUIT del emisor",
+            "resultado": "ok",
+            "detalle": "El CUIT 20-12345678-6 es válido."
+          },
+          {
+            "codigo": "cuit_receptor",
+            "titulo": "CUIT del receptor",
+            "resultado": "ok",
+            "detalle": "El CUIT 30-70000010-5 es válido."
+          },
+          {
+            "codigo": "comprobante",
+            "titulo": "Tipo, punto de venta y número",
+            "resultado": "ok",
+            "detalle": "Comprobante Factura C 0001-00000058."
+          },
+          {
+            "codigo": "alicuotas",
+            "titulo": "Alícuotas de IVA permitidas",
+            "resultado": "ok",
+            "detalle": "Todas las alícuotas son 21 %, 10,5 % o 27 %."
+          },
+          {
+            "codigo": "iva_calculo",
+            "titulo": "IVA coherente con el neto",
+            "resultado": "ok",
+            "detalle": "La factura C no discrimina IVA, como corresponde."
+          },
+          {
+            "codigo": "total",
+            "titulo": "Neto + IVA = total",
+            "resultado": "ok",
+            "detalle": "Neto $ 38.000,00 + IVA $ 0,00 = $ 38.000,00."
+          },
+          {
+            "codigo": "fecha",
+            "titulo": "Fecha no futura",
+            "resultado": "ok",
+            "detalle": "La fecha 2026-11-18 no es futura."
+          },
+          {
+            "codigo": "duplicado",
+            "titulo": "Factura no duplicada",
+            "resultado": "ok",
+            "detalle": "No hay otra factura aprobada con el mismo CUIT, punto de venta y número."
+          }
+        ],
+        "errores": [],
+        "aviso": null,
+        "accion": "Factura registrada para el pago (simulado: no hay sistema contable conectado)."
+      }
+    },
+    {
+      "archivo": "05-aprobada-b.json",
+      "http": 200,
+      "milisegundos": 42,
+      "respuesta": {
+        "estado": "aprobada",
+        "comprobante": "Factura B 0003-00007712",
+        "emisor": "Librería Ficticia Cuyo S.A.",
+        "clave": "30700000059-00003-00007712",
+        "controles": [
+          {
+            "codigo": "estructura",
+            "titulo": "Estructura y tipos de datos",
+            "resultado": "ok",
+            "detalle": "Los campos están completos y con el tipo esperado."
+          },
+          {
+            "codigo": "cuit_emisor",
+            "titulo": "CUIT del emisor",
+            "resultado": "ok",
+            "detalle": "El CUIT 30-70000005-9 es válido."
+          },
+          {
+            "codigo": "cuit_receptor",
+            "titulo": "CUIT del receptor",
+            "resultado": "ok",
+            "detalle": "El CUIT 30-70000010-5 es válido."
+          },
+          {
+            "codigo": "comprobante",
+            "titulo": "Tipo, punto de venta y número",
+            "resultado": "ok",
+            "detalle": "Comprobante Factura B 0003-00007712."
+          },
+          {
+            "codigo": "alicuotas",
+            "titulo": "Alícuotas de IVA permitidas",
+            "resultado": "ok",
+            "detalle": "Todas las alícuotas son 21 %, 10,5 % o 27 %."
+          },
+          {
+            "codigo": "iva_calculo",
+            "titulo": "IVA coherente con el neto",
+            "resultado": "ok",
+            "detalle": "Las bases suman el neto y cada importe de IVA corresponde a su alícuota."
+          },
+          {
+            "codigo": "total",
+            "titulo": "Neto + IVA = total",
+            "resultado": "ok",
+            "detalle": "Neto $ 20.000,00 + IVA $ 4.200,00 = $ 24.200,00."
+          },
+          {
+            "codigo": "fecha",
+            "titulo": "Fecha no futura",
+            "resultado": "ok",
+            "detalle": "La fecha 2026-11-21 no es futura."
+          },
+          {
+            "codigo": "duplicado",
+            "titulo": "Factura no duplicada",
+            "resultado": "ok",
+            "detalle": "No hay otra factura aprobada con el mismo CUIT, punto de venta y número."
+          }
+        ],
+        "errores": [],
+        "aviso": null,
+        "accion": "Factura registrada para el pago (simulado: no hay sistema contable conectado)."
+      }
+    },
+    {
+      "archivo": "06-cuit-invalido.json",
+      "http": 200,
+      "milisegundos": 57,
+      "respuesta": {
+        "estado": "con_errores",
+        "comprobante": "Factura A 0001-00003120",
+        "emisor": "Aserradero Inventado S.A.",
+        "clave": null,
+        "controles": [
+          {
+            "codigo": "estructura",
+            "titulo": "Estructura y tipos de datos",
+            "resultado": "ok",
+            "detalle": "Los campos están completos y con el tipo esperado."
+          },
+          {
+            "codigo": "cuit_emisor",
+            "titulo": "CUIT del emisor",
+            "resultado": "error",
+            "detalle": "El CUIT del emisor (30-70000006-8) no es válido: el dígito verificador no coincide o el formato es incorrecto."
+          },
+          {
+            "codigo": "cuit_receptor",
+            "titulo": "CUIT del receptor",
+            "resultado": "ok",
+            "detalle": "El CUIT 30-70000010-5 es válido."
+          },
+          {
+            "codigo": "comprobante",
+            "titulo": "Tipo, punto de venta y número",
+            "resultado": "ok",
+            "detalle": "Comprobante Factura A 0001-00003120."
+          },
+          {
+            "codigo": "alicuotas",
+            "titulo": "Alícuotas de IVA permitidas",
+            "resultado": "ok",
+            "detalle": "Todas las alícuotas son 21 %, 10,5 % o 27 %."
+          },
+          {
+            "codigo": "iva_calculo",
+            "titulo": "IVA coherente con el neto",
+            "resultado": "ok",
+            "detalle": "Las bases suman el neto y cada importe de IVA corresponde a su alícuota."
+          },
+          {
+            "codigo": "total",
+            "titulo": "Neto + IVA = total",
+            "resultado": "ok",
+            "detalle": "Neto $ 60.000,00 + IVA $ 12.600,00 = $ 72.600,00."
+          },
+          {
+            "codigo": "fecha",
+            "titulo": "Fecha no futura",
+            "resultado": "ok",
+            "detalle": "La fecha 2026-11-22 no es futura."
+          },
+          {
+            "codigo": "duplicado",
+            "titulo": "Factura no duplicada",
+            "resultado": "omitido",
+            "detalle": "No se pudo evaluar: falta un CUIT de emisor o un número de comprobante válidos."
+          }
+        ],
+        "errores": [
+          {
+            "codigo": "cuit_emisor",
+            "mensaje": "El CUIT del emisor (30-70000006-8) no es válido: el dígito verificador no coincide o el formato es incorrecto."
+          }
+        ],
+        "aviso": {
+          "destinatario": "Aserradero Inventado S.A.",
+          "asunto": "Observaciones sobre la Factura A 0001-00003120",
+          "cuerpo": "Estimados Aserradero Inventado S.A.:\n\nAl revisar la Factura A 0001-00003120 encontramos una observación que impiden registrarla:\n\n1. El CUIT del emisor (30-70000006-8) no es válido: el dígito verificador no coincide o el formato es incorrecto.\n\nLes pedimos que emitan nuevamente el comprobante con los datos corregidos y nos lo envíen. Mientras tanto no podremos incluirlo en el próximo pago.\n\nSaludos cordiales.\nAdministración de Comercial Ejemplo S.A.\n\n(Texto generado como borrador: nadie lo envió. Una persona lo revisa antes de mandarlo.)"
+        },
+        "accion": "Se arma un borrador de aviso al proveedor (no se envía a nadie)."
+      }
+    },
+    {
+      "archivo": "07-total-no-cierra.json",
+      "http": 200,
+      "milisegundos": 44,
+      "respuesta": {
+        "estado": "con_errores",
+        "comprobante": "Factura A 0005-00000889",
+        "emisor": "Panificadora Muestra S.R.L.",
+        "clave": "30700000075-00005-00000889",
+        "controles": [
+          {
+            "codigo": "estructura",
+            "titulo": "Estructura y tipos de datos",
+            "resultado": "ok",
+            "detalle": "Los campos están completos y con el tipo esperado."
+          },
+          {
+            "codigo": "cuit_emisor",
+            "titulo": "CUIT del emisor",
+            "resultado": "ok",
+            "detalle": "El CUIT 30-70000007-5 es válido."
+          },
+          {
+            "codigo": "cuit_receptor",
+            "titulo": "CUIT del receptor",
+            "resultado": "ok",
+            "detalle": "El CUIT 30-70000010-5 es válido."
+          },
+          {
+            "codigo": "comprobante",
+            "titulo": "Tipo, punto de venta y número",
+            "resultado": "ok",
+            "detalle": "Comprobante Factura A 0005-00000889."
+          },
+          {
+            "codigo": "alicuotas",
+            "titulo": "Alícuotas de IVA permitidas",
+            "resultado": "ok",
+            "detalle": "Todas las alícuotas son 21 %, 10,5 % o 27 %."
+          },
+          {
+            "codigo": "iva_calculo",
+            "titulo": "IVA coherente con el neto",
+            "resultado": "ok",
+            "detalle": "Las bases suman el neto y cada importe de IVA corresponde a su alícuota."
+          },
+          {
+            "codigo": "total",
+            "titulo": "Neto + IVA = total",
+            "resultado": "error",
+            "detalle": "El total no cierra: neto $ 90.000,00 + IVA $ 18.900,00 da $ 108.900,00 y la factura dice $ 118.900,00."
+          },
+          {
+            "codigo": "fecha",
+            "titulo": "Fecha no futura",
+            "resultado": "ok",
+            "detalle": "La fecha 2026-11-25 no es futura."
+          },
+          {
+            "codigo": "duplicado",
+            "titulo": "Factura no duplicada",
+            "resultado": "ok",
+            "detalle": "No hay otra factura aprobada con el mismo CUIT, punto de venta y número."
+          }
+        ],
+        "errores": [
+          {
+            "codigo": "total",
+            "mensaje": "El total no cierra: neto $ 90.000,00 + IVA $ 18.900,00 da $ 108.900,00 y la factura dice $ 118.900,00."
+          }
+        ],
+        "aviso": {
+          "destinatario": "Panificadora Muestra S.R.L.",
+          "asunto": "Observaciones sobre la Factura A 0005-00000889",
+          "cuerpo": "Estimados Panificadora Muestra S.R.L.:\n\nAl revisar la Factura A 0005-00000889 encontramos una observación que impiden registrarla:\n\n1. El total no cierra: neto $ 90.000,00 + IVA $ 18.900,00 da $ 108.900,00 y la factura dice $ 118.900,00.\n\nLes pedimos que emitan nuevamente el comprobante con los datos corregidos y nos lo envíen. Mientras tanto no podremos incluirlo en el próximo pago.\n\nSaludos cordiales.\nAdministración de Comercial Ejemplo S.A.\n\n(Texto generado como borrador: nadie lo envió. Una persona lo revisa antes de mandarlo.)"
+        },
+        "accion": "Se arma un borrador de aviso al proveedor (no se envía a nadie)."
+      }
+    },
+    {
+      "archivo": "08-alicuota-invalida.json",
+      "http": 200,
+      "milisegundos": 45,
+      "respuesta": {
+        "estado": "con_errores",
+        "comprobante": "Factura A 0002-00001550",
+        "emisor": "Servicios de Prueba SAS",
+        "clave": "30700000083-00002-00001550",
+        "controles": [
+          {
+            "codigo": "estructura",
+            "titulo": "Estructura y tipos de datos",
+            "resultado": "ok",
+            "detalle": "Los campos están completos y con el tipo esperado."
+          },
+          {
+            "codigo": "cuit_emisor",
+            "titulo": "CUIT del emisor",
+            "resultado": "ok",
+            "detalle": "El CUIT 30-70000008-3 es válido."
+          },
+          {
+            "codigo": "cuit_receptor",
+            "titulo": "CUIT del receptor",
+            "resultado": "ok",
+            "detalle": "El CUIT 30-70000010-5 es válido."
+          },
+          {
+            "codigo": "comprobante",
+            "titulo": "Tipo, punto de venta y número",
+            "resultado": "ok",
+            "detalle": "Comprobante Factura A 0002-00001550."
+          },
+          {
+            "codigo": "alicuotas",
+            "titulo": "Alícuotas de IVA permitidas",
+            "resultado": "error",
+            "detalle": "Alícuota no permitida (19 %): solo se admiten 21 %, 10,5 % y 27 %."
+          },
+          {
+            "codigo": "iva_calculo",
+            "titulo": "IVA coherente con el neto",
+            "resultado": "omitido",
+            "detalle": "No se pudo evaluar: hay alícuotas no permitidas."
+          },
+          {
+            "codigo": "total",
+            "titulo": "Neto + IVA = total",
+            "resultado": "ok",
+            "detalle": "Neto $ 50.000,00 + IVA $ 9.500,00 = $ 59.500,00."
+          },
+          {
+            "codigo": "fecha",
+            "titulo": "Fecha no futura",
+            "resultado": "ok",
+            "detalle": "La fecha 2026-11-27 no es futura."
+          },
+          {
+            "codigo": "duplicado",
+            "titulo": "Factura no duplicada",
+            "resultado": "ok",
+            "detalle": "No hay otra factura aprobada con el mismo CUIT, punto de venta y número."
+          }
+        ],
+        "errores": [
+          {
+            "codigo": "alicuotas",
+            "mensaje": "Alícuota no permitida (19 %): solo se admiten 21 %, 10,5 % y 27 %."
+          }
+        ],
+        "aviso": {
+          "destinatario": "Servicios de Prueba SAS",
+          "asunto": "Observaciones sobre la Factura A 0002-00001550",
+          "cuerpo": "Estimados Servicios de Prueba SAS:\n\nAl revisar la Factura A 0002-00001550 encontramos una observación que impiden registrarla:\n\n1. Alícuota no permitida (19 %): solo se admiten 21 %, 10,5 % y 27 %.\n\nLes pedimos que emitan nuevamente el comprobante con los datos corregidos y nos lo envíen. Mientras tanto no podremos incluirlo en el próximo pago.\n\nSaludos cordiales.\nAdministración de Comercial Ejemplo S.A.\n\n(Texto generado como borrador: nadie lo envió. Una persona lo revisa antes de mandarlo.)"
+        },
+        "accion": "Se arma un borrador de aviso al proveedor (no se envía a nadie)."
+      }
+    },
+    {
+      "archivo": "09-fecha-futura.json",
+      "http": 200,
+      "milisegundos": 45,
+      "respuesta": {
+        "estado": "con_errores",
+        "comprobante": "Factura A 0001-00000902",
+        "emisor": "Papelera del Futuro S.A.",
+        "clave": "30700000091-00001-00000902",
+        "controles": [
+          {
+            "codigo": "estructura",
+            "titulo": "Estructura y tipos de datos",
+            "resultado": "ok",
+            "detalle": "Los campos están completos y con el tipo esperado."
+          },
+          {
+            "codigo": "cuit_emisor",
+            "titulo": "CUIT del emisor",
+            "resultado": "ok",
+            "detalle": "El CUIT 30-70000009-1 es válido."
+          },
+          {
+            "codigo": "cuit_receptor",
+            "titulo": "CUIT del receptor",
+            "resultado": "ok",
+            "detalle": "El CUIT 30-70000010-5 es válido."
+          },
+          {
+            "codigo": "comprobante",
+            "titulo": "Tipo, punto de venta y número",
+            "resultado": "ok",
+            "detalle": "Comprobante Factura A 0001-00000902."
+          },
+          {
+            "codigo": "alicuotas",
+            "titulo": "Alícuotas de IVA permitidas",
+            "resultado": "ok",
+            "detalle": "Todas las alícuotas son 21 %, 10,5 % o 27 %."
+          },
+          {
+            "codigo": "iva_calculo",
+            "titulo": "IVA coherente con el neto",
+            "resultado": "ok",
+            "detalle": "Las bases suman el neto y cada importe de IVA corresponde a su alícuota."
+          },
+          {
+            "codigo": "total",
+            "titulo": "Neto + IVA = total",
+            "resultado": "ok",
+            "detalle": "Neto $ 30.000,00 + IVA $ 6.300,00 = $ 36.300,00."
+          },
+          {
+            "codigo": "fecha",
+            "titulo": "Fecha no futura",
+            "resultado": "error",
+            "detalle": "La fecha 2035-05-10 es posterior a hoy (2026-12-09)."
+          },
+          {
+            "codigo": "duplicado",
+            "titulo": "Factura no duplicada",
+            "resultado": "ok",
+            "detalle": "No hay otra factura aprobada con el mismo CUIT, punto de venta y número."
+          }
+        ],
+        "errores": [
+          {
+            "codigo": "fecha",
+            "mensaje": "La fecha 2035-05-10 es posterior a hoy (2026-12-09)."
+          }
+        ],
+        "aviso": {
+          "destinatario": "Papelera del Futuro S.A.",
+          "asunto": "Observaciones sobre la Factura A 0001-00000902",
+          "cuerpo": "Estimados Papelera del Futuro S.A.:\n\nAl revisar la Factura A 0001-00000902 encontramos una observación que impiden registrarla:\n\n1. La fecha 2035-05-10 es posterior a hoy (2026-12-09).\n\nLes pedimos que emitan nuevamente el comprobante con los datos corregidos y nos lo envíen. Mientras tanto no podremos incluirlo en el próximo pago.\n\nSaludos cordiales.\nAdministración de Comercial Ejemplo S.A.\n\n(Texto generado como borrador: nadie lo envió. Una persona lo revisa antes de mandarlo.)"
+        },
+        "accion": "Se arma un borrador de aviso al proveedor (no se envía a nadie)."
+      }
+    },
+    {
+      "archivo": "10-duplicada.json",
+      "http": 200,
+      "milisegundos": 45,
+      "respuesta": {
+        "estado": "con_errores",
+        "comprobante": "Factura A 0001-00001001",
+        "emisor": "Tornillos de Mentira S.R.L.",
+        "clave": "30700000016-00001-00001001",
+        "controles": [
+          {
+            "codigo": "estructura",
+            "titulo": "Estructura y tipos de datos",
+            "resultado": "ok",
+            "detalle": "Los campos están completos y con el tipo esperado."
+          },
+          {
+            "codigo": "cuit_emisor",
+            "titulo": "CUIT del emisor",
+            "resultado": "ok",
+            "detalle": "El CUIT 30-70000001-6 es válido."
+          },
+          {
+            "codigo": "cuit_receptor",
+            "titulo": "CUIT del receptor",
+            "resultado": "ok",
+            "detalle": "El CUIT 30-70000010-5 es válido."
+          },
+          {
+            "codigo": "comprobante",
+            "titulo": "Tipo, punto de venta y número",
+            "resultado": "ok",
+            "detalle": "Comprobante Factura A 0001-00001001."
+          },
+          {
+            "codigo": "alicuotas",
+            "titulo": "Alícuotas de IVA permitidas",
+            "resultado": "ok",
+            "detalle": "Todas las alícuotas son 21 %, 10,5 % o 27 %."
+          },
+          {
+            "codigo": "iva_calculo",
+            "titulo": "IVA coherente con el neto",
+            "resultado": "ok",
+            "detalle": "Las bases suman el neto y cada importe de IVA corresponde a su alícuota."
+          },
+          {
+            "codigo": "total",
+            "titulo": "Neto + IVA = total",
+            "resultado": "ok",
+            "detalle": "Neto $ 125.000,00 + IVA $ 26.250,00 = $ 151.250,00."
+          },
+          {
+            "codigo": "fecha",
+            "titulo": "Fecha no futura",
+            "resultado": "ok",
+            "detalle": "La fecha 2026-11-04 no es futura."
+          },
+          {
+            "codigo": "duplicado",
+            "titulo": "Factura no duplicada",
+            "resultado": "error",
+            "detalle": "La factura ya fue recibida y aprobada antes: el CUIT 30-70000001-6 con punto de venta 1 y número 1001 figura en el registro."
+          }
+        ],
+        "errores": [
+          {
+            "codigo": "duplicado",
+            "mensaje": "La factura ya fue recibida y aprobada antes: el CUIT 30-70000001-6 con punto de venta 1 y número 1001 figura en el registro."
+          }
+        ],
+        "aviso": {
+          "destinatario": "Tornillos de Mentira S.R.L.",
+          "asunto": "Observaciones sobre la Factura A 0001-00001001",
+          "cuerpo": "Estimados Tornillos de Mentira S.R.L.:\n\nAl revisar la Factura A 0001-00001001 encontramos una observación que impiden registrarla:\n\n1. La factura ya fue recibida y aprobada antes: el CUIT 30-70000001-6 con punto de venta 1 y número 1001 figura en el registro.\n\nLes pedimos que emitan nuevamente el comprobante con los datos corregidos y nos lo envíen. Mientras tanto no podremos incluirlo en el próximo pago.\n\nSaludos cordiales.\nAdministración de Comercial Ejemplo S.A.\n\n(Texto generado como borrador: nadie lo envió. Una persona lo revisa antes de mandarlo.)"
+        },
+        "accion": "Se arma un borrador de aviso al proveedor (no se envía a nadie)."
+      }
+    },
+    {
+      "archivo": "11-varios-errores.json",
+      "http": 200,
+      "milisegundos": 43,
+      "respuesta": {
+        "estado": "con_errores",
+        "comprobante": "Factura C 0007-00000012",
+        "emisor": "Ferretería Imaginaria S.R.L.",
+        "clave": "30700000113-00007-00000012",
+        "controles": [
+          {
+            "codigo": "estructura",
+            "titulo": "Estructura y tipos de datos",
+            "resultado": "ok",
+            "detalle": "Los campos están completos y con el tipo esperado."
+          },
+          {
+            "codigo": "cuit_emisor",
+            "titulo": "CUIT del emisor",
+            "resultado": "ok",
+            "detalle": "El CUIT 30-70000011-3 es válido."
+          },
+          {
+            "codigo": "cuit_receptor",
+            "titulo": "CUIT del receptor",
+            "resultado": "error",
+            "detalle": "El CUIT del receptor (30-70000010-6) no es válido: el dígito verificador no coincide o el formato es incorrecto."
+          },
+          {
+            "codigo": "comprobante",
+            "titulo": "Tipo, punto de venta y número",
+            "resultado": "ok",
+            "detalle": "Comprobante Factura C 0007-00000012."
+          },
+          {
+            "codigo": "alicuotas",
+            "titulo": "Alícuotas de IVA permitidas",
+            "resultado": "ok",
+            "detalle": "Todas las alícuotas son 21 %, 10,5 % o 27 %."
+          },
+          {
+            "codigo": "iva_calculo",
+            "titulo": "IVA coherente con el neto",
+            "resultado": "error",
+            "detalle": "Una factura C no puede discriminar IVA: la lista «iva» tiene que estar vacía."
+          },
+          {
+            "codigo": "total",
+            "titulo": "Neto + IVA = total",
+            "resultado": "error",
+            "detalle": "El total no cierra: neto $ 15.000,00 + IVA $ 3.150,00 da $ 18.150,00 y la factura dice $ 20.000,00."
+          },
+          {
+            "codigo": "fecha",
+            "titulo": "Fecha no futura",
+            "resultado": "ok",
+            "detalle": "La fecha 2026-12-01 no es futura."
+          },
+          {
+            "codigo": "duplicado",
+            "titulo": "Factura no duplicada",
+            "resultado": "ok",
+            "detalle": "No hay otra factura aprobada con el mismo CUIT, punto de venta y número."
+          }
+        ],
+        "errores": [
+          {
+            "codigo": "cuit_receptor",
+            "mensaje": "El CUIT del receptor (30-70000010-6) no es válido: el dígito verificador no coincide o el formato es incorrecto."
+          },
+          {
+            "codigo": "iva_calculo",
+            "mensaje": "Una factura C no puede discriminar IVA: la lista «iva» tiene que estar vacía."
+          },
+          {
+            "codigo": "total",
+            "mensaje": "El total no cierra: neto $ 15.000,00 + IVA $ 3.150,00 da $ 18.150,00 y la factura dice $ 20.000,00."
+          }
+        ],
+        "aviso": {
+          "destinatario": "Ferretería Imaginaria S.R.L.",
+          "asunto": "Observaciones sobre la Factura C 0007-00000012",
+          "cuerpo": "Estimados Ferretería Imaginaria S.R.L.:\n\nAl revisar la Factura C 0007-00000012 encontramos 3 observaciones que impiden registrarla:\n\n1. El CUIT del receptor (30-70000010-6) no es válido: el dígito verificador no coincide o el formato es incorrecto.\n2. Una factura C no puede discriminar IVA: la lista «iva» tiene que estar vacía.\n3. El total no cierra: neto $ 15.000,00 + IVA $ 3.150,00 da $ 18.150,00 y la factura dice $ 20.000,00.\n\nLes pedimos que emitan nuevamente el comprobante con los datos corregidos y nos lo envíen. Mientras tanto no podremos incluirlo en el próximo pago.\n\nSaludos cordiales.\nAdministración de Comercial Ejemplo S.A.\n\n(Texto generado como borrador: nadie lo envió. Una persona lo revisa antes de mandarlo.)"
+        },
+        "accion": "Se arma un borrador de aviso al proveedor (no se envía a nadie)."
+      }
+    },
+    {
+      "archivo": "12-aprobada-tres-alicuotas.json",
+      "http": 200,
+      "milisegundos": 40,
+      "respuesta": {
+        "estado": "aprobada",
+        "comprobante": "Factura A 0006-00004410",
+        "emisor": "Distribuidora Ficticia Norte S.A.",
+        "clave": "30700000121-00006-00004410",
+        "controles": [
+          {
+            "codigo": "estructura",
+            "titulo": "Estructura y tipos de datos",
+            "resultado": "ok",
+            "detalle": "Los campos están completos y con el tipo esperado."
+          },
+          {
+            "codigo": "cuit_emisor",
+            "titulo": "CUIT del emisor",
+            "resultado": "ok",
+            "detalle": "El CUIT 30-70000012-1 es válido."
+          },
+          {
+            "codigo": "cuit_receptor",
+            "titulo": "CUIT del receptor",
+            "resultado": "ok",
+            "detalle": "El CUIT 30-70000010-5 es válido."
+          },
+          {
+            "codigo": "comprobante",
+            "titulo": "Tipo, punto de venta y número",
+            "resultado": "ok",
+            "detalle": "Comprobante Factura A 0006-00004410."
+          },
+          {
+            "codigo": "alicuotas",
+            "titulo": "Alícuotas de IVA permitidas",
+            "resultado": "ok",
+            "detalle": "Todas las alícuotas son 21 %, 10,5 % o 27 %."
+          },
+          {
+            "codigo": "iva_calculo",
+            "titulo": "IVA coherente con el neto",
+            "resultado": "ok",
+            "detalle": "Las bases suman el neto y cada importe de IVA corresponde a su alícuota."
+          },
+          {
+            "codigo": "total",
+            "titulo": "Neto + IVA = total",
+            "resultado": "ok",
+            "detalle": "Neto $ 75.000,00 + IVA $ 13.725,00 = $ 88.725,00."
+          },
+          {
+            "codigo": "fecha",
+            "titulo": "Fecha no futura",
+            "resultado": "ok",
+            "detalle": "La fecha 2026-12-02 no es futura."
+          },
+          {
+            "codigo": "duplicado",
+            "titulo": "Factura no duplicada",
+            "resultado": "ok",
+            "detalle": "No hay otra factura aprobada con el mismo CUIT, punto de venta y número."
+          }
+        ],
+        "errores": [],
+        "aviso": null,
+        "accion": "Factura registrada para el pago (simulado: no hay sistema contable conectado)."
+      }
+    }
+  ],
+  "extras": [
+    {
+      "descripcion": "Objeto vacío {}",
+      "http": 200,
+      "milisegundos": 36,
+      "respuesta": {
+        "estado": "con_errores",
+        "comprobante": null,
+        "emisor": null,
+        "clave": null,
+        "controles": [
+          {
+            "codigo": "estructura",
+            "titulo": "Estructura y tipos de datos",
+            "resultado": "error",
+            "detalle": "Falta el bloque «emisor». Falta el bloque «receptor». «tipo» tiene que ser un texto de hasta 120 caracteres. «puntoVenta» tiene que ser un número. «numero» tiene que ser un número. «fecha» tiene que ser un texto «AAAA-MM-DD». «neto» tiene que ser un importe numérico mayor o igual que cero. «total» tiene que ser un importe numérico mayor o igual que cero. «iva» tiene que ser una lista (vacía si no hay IVA discriminado)."
+          },
+          {
+            "codigo": "cuit_emisor",
+            "titulo": "CUIT del emisor",
+            "resultado": "omitido",
+            "detalle": "No se pudo evaluar: la estructura no es válida."
+          },
+          {
+            "codigo": "cuit_receptor",
+            "titulo": "CUIT del receptor",
+            "resultado": "omitido",
+            "detalle": "No se pudo evaluar: la estructura no es válida."
+          },
+          {
+            "codigo": "comprobante",
+            "titulo": "Tipo, punto de venta y número",
+            "resultado": "omitido",
+            "detalle": "No se pudo evaluar: la estructura no es válida."
+          },
+          {
+            "codigo": "alicuotas",
+            "titulo": "Alícuotas de IVA permitidas",
+            "resultado": "omitido",
+            "detalle": "No se pudo evaluar: la estructura no es válida."
+          },
+          {
+            "codigo": "iva_calculo",
+            "titulo": "IVA coherente con el neto",
+            "resultado": "omitido",
+            "detalle": "No se pudo evaluar: la estructura no es válida."
+          },
+          {
+            "codigo": "total",
+            "titulo": "Neto + IVA = total",
+            "resultado": "omitido",
+            "detalle": "No se pudo evaluar: la estructura no es válida."
+          },
+          {
+            "codigo": "fecha",
+            "titulo": "Fecha no futura",
+            "resultado": "omitido",
+            "detalle": "No se pudo evaluar: la estructura no es válida."
+          },
+          {
+            "codigo": "duplicado",
+            "titulo": "Factura no duplicada",
+            "resultado": "omitido",
+            "detalle": "No se pudo evaluar: la estructura no es válida."
+          }
+        ],
+        "errores": [
+          {
+            "codigo": "estructura",
+            "mensaje": "Falta el bloque «emisor». Falta el bloque «receptor». «tipo» tiene que ser un texto de hasta 120 caracteres. «puntoVenta» tiene que ser un número. «numero» tiene que ser un número. «fecha» tiene que ser un texto «AAAA-MM-DD». «neto» tiene que ser un importe numérico mayor o igual que cero. «total» tiene que ser un importe numérico mayor o igual que cero. «iva» tiene que ser una lista (vacía si no hay IVA discriminado)."
+          }
+        ],
+        "aviso": {
+          "destinatario": null,
+          "asunto": "Observaciones sobre la factura recibida",
+          "cuerpo": "Estimados proveedores:\n\nAl revisar la factura recibida encontramos una observación que impiden registrarla:\n\n1. Falta el bloque «emisor». Falta el bloque «receptor». «tipo» tiene que ser un texto de hasta 120 caracteres. «puntoVenta» tiene que ser un número. «numero» tiene que ser un número. «fecha» tiene que ser un texto «AAAA-MM-DD». «neto» tiene que ser un importe numérico mayor o igual que cero. «total» tiene que ser un importe numérico mayor o igual que cero. «iva» tiene que ser una lista (vacía si no hay IVA discriminado).\n\nLes pedimos que emitan nuevamente el comprobante con los datos corregidos y nos lo envíen. Mientras tanto no podremos incluirlo en el próximo pago.\n\nSaludos cordiales.\nAdministración de Comercial Ejemplo S.A.\n\n(Texto generado como borrador: nadie lo envió. Una persona lo revisa antes de mandarlo.)"
+        },
+        "accion": "Se arma un borrador de aviso al proveedor (no se envía a nadie)."
+      }
+    },
+    {
+      "descripcion": "JSON roto",
+      "http": 422,
+      "milisegundos": 32,
+      "respuesta": {
+        "code": 422,
+        "message": "Failed to parse request body",
+        "hint": "Unexpected end of JSON input"
+      }
+    }
+  ]
+}

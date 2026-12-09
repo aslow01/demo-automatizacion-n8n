@@ -1,0 +1,23 @@
+{
+  "emisor": {
+    "cuit": "30-70000005-9",
+    "razonSocial": "Librería Ficticia Cuyo S.A."
+  },
+  "receptor": {
+    "cuit": "30-70000010-5",
+    "razonSocial": "Comercial Ejemplo S.A."
+  },
+  "tipo": "B",
+  "puntoVenta": 3,
+  "numero": 7712,
+  "fecha": "2026-11-21",
+  "neto": 20000,
+  "iva": [
+    {
+      "alicuota": 21,
+      "base": 20000,
+      "importe": 4200
+    }
+  ],
+  "total": 24200
+}

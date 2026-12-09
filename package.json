@@ -1,0 +1,26 @@
+{
+  "name": "demo-automatizacion-n8n",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Automatización de facturas con n8n: un flujo que valida, clasifica y arma el aviso al proveedor, con datos ficticios.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "flujo": "node scripts/generar-flujo.mjs",
+    "flujo:verificar": "node scripts/generar-flujo.mjs --verificar",
+    "prebuild": "node scripts/generar-flujo.mjs --verificar",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "vite": "8.3.5",
+    "vitest": "5.1.0"
+  }
+}

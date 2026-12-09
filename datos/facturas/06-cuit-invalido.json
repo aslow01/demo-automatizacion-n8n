@@ -1,0 +1,23 @@
+{
+  "emisor": {
+    "cuit": "30-70000006-8",
+    "razonSocial": "Aserradero Inventado S.A."
+  },
+  "receptor": {
+    "cuit": "30-70000010-5",
+    "razonSocial": "Comercial Ejemplo S.A."
+  },
+  "tipo": "A",
+  "puntoVenta": 1,
+  "numero": 3120,
+  "fecha": "2026-11-22",
+  "neto": 60000,
+  "iva": [
+    {
+      "alicuota": 21,
+      "base": 60000,
+      "importe": 12600
+    }
+  ],
+  "total": 72600
+}

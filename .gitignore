@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+
+# Términos prohibidos: solo en local, nunca versionados
+*.local.json
+
+# Variables de entorno y secretos
+.env*

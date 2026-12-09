@@ -1,0 +1,23 @@
+{
+  "emisor": {
+    "cuit": "30-70000009-1",
+    "razonSocial": "Papelera del Futuro S.A."
+  },
+  "receptor": {
+    "cuit": "30-70000010-5",
+    "razonSocial": "Comercial Ejemplo S.A."
+  },
+  "tipo": "A",
+  "puntoVenta": 1,
+  "numero": 902,
+  "fecha": "2035-05-10",
+  "neto": 30000,
+  "iva": [
+    {
+      "alicuota": 21,
+      "base": 30000,
+      "importe": 6300
+    }
+  ],
+  "total": 36300
+}

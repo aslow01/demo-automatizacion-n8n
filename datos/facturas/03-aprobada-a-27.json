@@ -1,0 +1,23 @@
+{
+  "emisor": {
+    "cuit": "30-70000003-2",
+    "razonSocial": "Transportes Demo del Sur S.R.L."
+  },
+  "receptor": {
+    "cuit": "30-70000010-5",
+    "razonSocial": "Comercial Ejemplo S.A."
+  },
+  "tipo": "A",
+  "puntoVenta": 4,
+  "numero": 233,
+  "fecha": "2026-11-14",
+  "neto": 45000,
+  "iva": [
+    {
+      "alicuota": 27,
+      "base": 45000,
+      "importe": 12150
+    }
+  ],
+  "total": 57150
+}

@@ -1,0 +1,33 @@
+{
+  "emisor": {
+    "cuit": "30-70000012-1",
+    "razonSocial": "Distribuidora Ficticia Norte S.A."
+  },
+  "receptor": {
+    "cuit": "30-70000010-5",
+    "razonSocial": "Comercial Ejemplo S.A."
+  },
+  "tipo": "A",
+  "puntoVenta": 6,
+  "numero": 4410,
+  "fecha": "2026-12-02",
+  "neto": 75000,
+  "iva": [
+    {
+      "alicuota": 21,
+      "base": 40000,
+      "importe": 8400
+    },
+    {
+      "alicuota": 10.5,
+      "base": 25000,
+      "importe": 2625
+    },
+    {
+      "alicuota": 27,
+      "base": 10000,
+      "importe": 2700
+    }
+  ],
+  "total": 88725
+}

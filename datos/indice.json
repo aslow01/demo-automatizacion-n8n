@@ -1,0 +1,100 @@
+[
+  {
+    "archivo": "01-aprobada-a-21.json",
+    "titulo": "Factura A con IVA al 21 %",
+    "esperado": "aprobada",
+    "errores": [],
+    "nota": "Caso feliz: todo coincide."
+  },
+  {
+    "archivo": "02-aprobada-a-dos-alicuotas.json",
+    "titulo": "Factura A con 21 % y 10,5 %",
+    "esperado": "aprobada",
+    "errores": [],
+    "nota": "Dos líneas de IVA que suman el neto."
+  },
+  {
+    "archivo": "03-aprobada-a-27.json",
+    "titulo": "Factura A con IVA al 27 %",
+    "esperado": "aprobada",
+    "errores": [],
+    "nota": "Alícuota del 27 %."
+  },
+  {
+    "archivo": "04-aprobada-c.json",
+    "titulo": "Factura C (monotributo), sin IVA",
+    "esperado": "aprobada",
+    "errores": [],
+    "nota": "La factura C no discrimina IVA."
+  },
+  {
+    "archivo": "05-aprobada-b.json",
+    "titulo": "Factura B con IVA al 21 %",
+    "esperado": "aprobada",
+    "errores": [],
+    "nota": "Tipo B."
+  },
+  {
+    "archivo": "06-cuit-invalido.json",
+    "titulo": "CUIT del emisor con dígito verificador equivocado",
+    "esperado": "con_errores",
+    "errores": [
+      "cuit_emisor"
+    ],
+    "nota": "El último dígito del CUIT debería ser 7."
+  },
+  {
+    "archivo": "07-total-no-cierra.json",
+    "titulo": "El total no es neto + IVA",
+    "esperado": "con_errores",
+    "errores": [
+      "total"
+    ],
+    "nota": "Neto + IVA da 108.900,00 y la factura dice 118.900,00."
+  },
+  {
+    "archivo": "08-alicuota-invalida.json",
+    "titulo": "Alícuota del 19 %",
+    "esperado": "con_errores",
+    "errores": [
+      "alicuotas"
+    ],
+    "nota": "El 19 % no es una alícuota permitida."
+  },
+  {
+    "archivo": "09-fecha-futura.json",
+    "titulo": "Fecha posterior a hoy",
+    "esperado": "con_errores",
+    "errores": [
+      "fecha"
+    ],
+    "nota": "Fechada en 2035."
+  },
+  {
+    "archivo": "10-duplicada.json",
+    "titulo": "Reenvío de la factura 01",
+    "esperado": "con_errores",
+    "errores": [
+      "duplicado"
+    ],
+    "nota": "Mismo CUIT, punto de venta y número que la 01: se detecta si la 01 ya se procesó antes."
+  },
+  {
+    "archivo": "11-varios-errores.json",
+    "titulo": "Factura C con IVA, receptor inválido y total que no cierra",
+    "esperado": "con_errores",
+    "errores": [
+      "cuit_receptor",
+      "iva_calculo",
+      "total"
+    ],
+    "nota": "Tres errores juntos: el aviso los lista todos."
+  },
+  {
+    "archivo": "12-aprobada-tres-alicuotas.json",
+    "titulo": "Factura A con 21 %, 10,5 % y 27 %",
+    "esperado": "aprobada",
+    "errores": [],
+    "nota": "Tres líneas de IVA."
+  }
+]

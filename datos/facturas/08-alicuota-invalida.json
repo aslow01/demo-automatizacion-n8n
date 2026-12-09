@@ -1,0 +1,23 @@
+{
+  "emisor": {
+    "cuit": "30-70000008-3",
+    "razonSocial": "Servicios de Prueba SAS"
+  },
+  "receptor": {
+    "cuit": "30-70000010-5",
+    "razonSocial": "Comercial Ejemplo S.A."
+  },
+  "tipo": "A",
+  "puntoVenta": 2,
+  "numero": 1550,
+  "fecha": "2026-11-27",
+  "neto": 50000,
+  "iva": [
+    {
+      "alicuota": 19,
+      "base": 50000,
+      "importe": 9500
+    }
+  ],
+  "total": 59500
+}

@@ -1,0 +1,17 @@
+{
+  "emisor": {
+    "cuit": "20-12345678-6",
+    "razonSocial": "Juana Ejemplo (diseño gráfico)"
+  },
+  "receptor": {
+    "cuit": "30-70000010-5",
+    "razonSocial": "Comercial Ejemplo S.A."
+  },
+  "tipo": "C",
+  "puntoVenta": 1,
+  "numero": 58,
+  "fecha": "2026-11-18",
+  "neto": 38000,
+  "iva": [],
+  "total": 38000
+}

@@ -1,0 +1,200 @@
+{
+  "name": "Automatización de facturas (demo)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "factura",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "5b0c1f6e-0001-4a10-9c11-000000000001",
+      "name": "Recibir factura",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        200
+      ],
+      "webhookId": "5b0c1f6e-0001-4a10-9c11-0000000000aa",
+      "notes": "POST /webhook/factura con el JSON de la factura ya extraída."
+    },
+    {
+      "parameters": {
+        "jsCode": "// ---- Generado desde src/validar.ts por scripts/generar-flujo.mjs: no editar a mano ----\n\"use strict\";\nconst ALICUOTAS_VALIDAS = [21, 10.5, 27];\nconst TIPOS_VALIDOS = [\"A\", \"B\", \"C\"];\nconst TOLERANCIA_CENTAVOS = 1;\nconst MAX_LINEAS_IVA = 10;\nconst MAX_TEXTO = 120;\nconst TITULOS = {\n    estructura: \"Estructura y tipos de datos\",\n    cuit_emisor: \"CUIT del emisor\",\n    cuit_receptor: \"CUIT del receptor\",\n    comprobante: \"Tipo, punto de venta y número\",\n    alicuotas: \"Alícuotas de IVA permitidas\",\n    iva_calculo: \"IVA coherente con el neto\",\n    total: \"Neto + IVA = total\",\n    fecha: \"Fecha no futura\",\n    duplicado: \"Factura no duplicada\",\n};\nconst ORDEN = [\n    \"estructura\",\n    \"cuit_emisor\",\n    \"cuit_receptor\",\n    \"comprobante\",\n    \"alicuotas\",\n    \"iva_calculo\",\n    \"total\",\n    \"fecha\",\n    \"duplicado\",\n];\nfunction normalizarCuit(texto) {\n    return texto.replace(/[\\s-]/g, \"\");\n}\nfunction cuitValido(texto) {\n    const cuit = normalizarCuit(texto);\n    if (!/^\\d{11}$/.test(cuit))\n        return false;\n    const pesos = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2];\n    let suma = 0;\n    for (let i = 0; i < 10; i++)\n        suma += Number(cuit[i]) * (pesos[i] ?? 0);\n    const resto = 11 - (suma % 11);\n    if (resto === 10)\n        return false;\n    const esperado = resto === 11 ? 0 : resto;\n    return esperado === Number(cuit[10]);\n}\nfunction formatearCuit(texto) {\n    const c = normalizarCuit(texto);\n    return /^\\d{11}$/.test(c) ? `${c.slice(0, 2)}-${c.slice(2, 10)}-${c.slice(10)}` : texto;\n}\nfunction centavos(importe) {\n    return Math.round(importe * 100);\n}\nfunction iguales(a, b) {\n    return Math.abs(centavos(a) - centavos(b)) <= TOLERANCIA_CENTAVOS;\n}\nfunction dinero(importe) {\n    const [entera = \"0\", decimales = \"00\"] = importe.toFixed(2).split(\".\");\n    return `${entera.replace(/\\B(?=(\\d{3})+(?!\\d))/g, \".\")},${decimales}`;\n}\nfunction sinEspaciosDeMas(texto) {\n    return texto.replace(/\\s+/g, \" \").trim();\n}\nfunction alicuotaTexto(alicuota) {\n    return String(alicuota).replace(\".\", \",\");\n}\nfunction esObjeto(x) {\n    return typeof x === \"object\" && x !== null && !Array.isArray(x);\n}\nfunction esTexto(x) {\n    return typeof x === \"string\" && x.length > 0 && x.length <= MAX_TEXTO;\n}\nfunction esImporte(x) {\n    return typeof x === \"number\" && Number.isFinite(x) && x >= 0 && x < 1e13;\n}\nfunction fechaValida(texto) {\n    const m = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(texto);\n    if (m === null)\n        return false;\n    const [anio, mes, dia] = [Number(m[1]), Number(m[2]), Number(m[3])];\n    const d = new Date(Date.UTC(anio, mes - 1, dia));\n    return d.getUTCFullYear() === anio && d.getUTCMonth() === mes - 1 && d.getUTCDate() === dia;\n}\nfunction comprobanteTexto(f) {\n    const pv = String(f.puntoVenta).padStart(4, \"0\");\n    const num = String(f.numero).padStart(8, \"0\");\n    return `Factura ${f.tipo} ${pv}-${num}`;\n}\nfunction revisarEstructura(x) {\n    if (!esObjeto(x))\n        return [\"La entrada no es un objeto JSON con los datos de la factura.\"];\n    const problemas = [];\n    for (const parte of [\"emisor\", \"receptor\"]) {\n        const p = x[parte];\n        if (!esObjeto(p)) {\n            problemas.push(`Falta el bloque «${parte}».`);\n            continue;\n        }\n        if (typeof p[\"cuit\"] !== \"string\" || p[\"cuit\"].length === 0 || p[\"cuit\"].length > 20) {\n            problemas.push(`«${parte}.cuit» tiene que ser un texto de hasta 20 caracteres.`);\n        }\n        if (!esTexto(p[\"razonSocial\"])) {\n            problemas.push(`«${parte}.razonSocial» tiene que ser un texto de 1 a ${MAX_TEXTO} caracteres.`);\n        }\n    }\n    if (typeof x[\"tipo\"] !== \"string\" || x[\"tipo\"].length > MAX_TEXTO) {\n        problemas.push(`«tipo» tiene que ser un texto de hasta ${MAX_TEXTO} caracteres.`);\n    }\n    if (typeof x[\"puntoVenta\"] !== \"number\" || !Number.isFinite(x[\"puntoVenta\"])) {\n        problemas.push(\"«puntoVenta» tiene que ser un número.\");\n    }\n    if (typeof x[\"numero\"] !== \"number\" || !Number.isFinite(x[\"numero\"]))\n        problemas.push(\"«numero» tiene que ser un número.\");\n    if (typeof x[\"fecha\"] !== \"string\" || x[\"fecha\"].length > 20)\n        problemas.push(\"«fecha» tiene que ser un texto «AAAA-MM-DD».\");\n    if (!esImporte(x[\"neto\"]))\n        problemas.push(\"«neto» tiene que ser un importe numérico mayor o igual que cero.\");\n    if (!esImporte(x[\"total\"]))\n        problemas.push(\"«total» tiene que ser un importe numérico mayor o igual que cero.\");\n    const iva = x[\"iva\"];\n    if (!Array.isArray(iva)) {\n        problemas.push(\"«iva» tiene que ser una lista (vacía si no hay IVA discriminado).\");\n    }\n    else if (iva.length > MAX_LINEAS_IVA) {\n        problemas.push(`«iva» admite hasta ${MAX_LINEAS_IVA} líneas.`);\n    }\n    else {\n        iva.forEach((linea, i) => {\n            const ok = esObjeto(linea) &&\n                typeof linea[\"alicuota\"] === \"number\" &&\n                Number.isFinite(linea[\"alicuota\"]) &&\n                esImporte(linea[\"base\"]) &&\n                esImporte(linea[\"importe\"]);\n            if (!ok)\n                problemas.push(`La línea ${i + 1} de «iva» necesita «alicuota», «base» e «importe» numéricos.`);\n        });\n    }\n    return problemas;\n}\nfunction validarFactura(entrada, contexto) {\n    const controles = new Map();\n    const poner = (codigo, resultado, detalle) => {\n        controles.set(codigo, { codigo, titulo: TITULOS[codigo], resultado, detalle });\n    };\n    const cerrar = (comprobante, emisor, clave) => {\n        const lista = ORDEN.map((codigo) => controles.get(codigo));\n        const errores = lista\n            .filter((c) => c.resultado === \"error\")\n            .map((c) => ({ codigo: c.codigo, mensaje: c.detalle }));\n        return { estado: errores.length === 0 ? \"aprobada\" : \"con_errores\", comprobante, emisor, clave, controles: lista, errores };\n    };\n    const problemas = revisarEstructura(entrada);\n    if (problemas.length > 0) {\n        poner(\"estructura\", \"error\", problemas.join(\" \"));\n        for (const codigo of ORDEN)\n            if (codigo !== \"estructura\")\n                poner(codigo, \"omitido\", \"No se pudo evaluar: la estructura no es válida.\");\n        return cerrar(null, null, null);\n    }\n    poner(\"estructura\", \"ok\", \"Los campos están completos y con el tipo esperado.\");\n    const f = entrada;\n    for (const [codigo, rol, parte] of [\n        [\"cuit_emisor\", \"emisor\", f.emisor],\n        [\"cuit_receptor\", \"receptor\", f.receptor],\n    ]) {\n        if (cuitValido(parte.cuit))\n            poner(codigo, \"ok\", `El CUIT ${formatearCuit(parte.cuit)} es válido.`);\n        else\n            poner(codigo, \"error\", `El CUIT del ${rol} (${parte.cuit}) no es válido: el dígito verificador no coincide o el formato es incorrecto.`);\n    }\n    const fallas = [];\n    if (!TIPOS_VALIDOS.includes(f.tipo))\n        fallas.push(`el tipo «${f.tipo}» no es A, B ni C`);\n    if (!Number.isInteger(f.puntoVenta) || f.puntoVenta < 1 || f.puntoVenta > 99999) {\n        fallas.push(\"el punto de venta tiene que ser un entero entre 1 y 99999\");\n    }\n    if (!Number.isInteger(f.numero) || f.numero < 1 || f.numero > 99999999) {\n        fallas.push(\"el número tiene que ser un entero entre 1 y 99999999\");\n    }\n    const comprobanteOk = fallas.length === 0;\n    if (comprobanteOk)\n        poner(\"comprobante\", \"ok\", `Comprobante ${comprobanteTexto(f)}.`);\n    else\n        poner(\"comprobante\", \"error\", `Comprobante mal identificado: ${fallas.join(\"; \")}.`);\n    const malas = f.iva.filter((l) => !ALICUOTAS_VALIDAS.includes(l.alicuota)).map((l) => `${alicuotaTexto(l.alicuota)} %`);\n    const alicuotasOk = malas.length === 0;\n    if (alicuotasOk)\n        poner(\"alicuotas\", \"ok\", \"Todas las alícuotas son 21 %, 10,5 % o 27 %.\");\n    else\n        poner(\"alicuotas\", \"error\", `Alícuota no permitida (${malas.join(\", \")}): solo se admiten 21 %, 10,5 % y 27 %.`);\n    if (!alicuotasOk) {\n        poner(\"iva_calculo\", \"omitido\", \"No se pudo evaluar: hay alícuotas no permitidas.\");\n    }\n    else if (f.tipo === \"C\") {\n        if (f.iva.length === 0)\n            poner(\"iva_calculo\", \"ok\", \"La factura C no discrimina IVA, como corresponde.\");\n        else\n            poner(\"iva_calculo\", \"error\", \"Una factura C no puede discriminar IVA: la lista «iva» tiene que estar vacía.\");\n    }\n    else if (f.iva.length === 0) {\n        poner(\"iva_calculo\", \"error\", `Una factura ${f.tipo} tiene que discriminar al menos una línea de IVA.`);\n    }\n    else {\n        const detalles = [];\n        const sumaBases = f.iva.reduce((acc, l) => acc + centavos(l.base), 0);\n        if (Math.abs(sumaBases - centavos(f.neto)) > TOLERANCIA_CENTAVOS) {\n            detalles.push(`las bases suman $ ${dinero(sumaBases / 100)} y el neto es $ ${dinero(f.neto)}`);\n        }\n        for (const l of f.iva) {\n            const esperado = (centavos(l.base) * l.alicuota) / 100 / 100;\n            if (!iguales(l.importe, esperado)) {\n                detalles.push(`el IVA al ${alicuotaTexto(l.alicuota)} % sobre $ ${dinero(l.base)} debería ser $ ${dinero(esperado)} y figura $ ${dinero(l.importe)}`);\n            }\n        }\n        if (detalles.length === 0)\n            poner(\"iva_calculo\", \"ok\", \"Las bases suman el neto y cada importe de IVA corresponde a su alícuota.\");\n        else\n            poner(\"iva_calculo\", \"error\", `El IVA no es coherente con el neto: ${detalles.join(\"; \")}.`);\n    }\n    const sumaIva = f.iva.reduce((acc, l) => acc + centavos(l.importe), 0);\n    const calculado = (centavos(f.neto) + sumaIva) / 100;\n    if (iguales(calculado, f.total))\n        poner(\"total\", \"ok\", `Neto $ ${dinero(f.neto)} + IVA $ ${dinero(sumaIva / 100)} = $ ${dinero(f.total)}.`);\n    else\n        poner(\"total\", \"error\", `El total no cierra: neto $ ${dinero(f.neto)} + IVA $ ${dinero(sumaIva / 100)} da $ ${dinero(calculado)} y la factura dice $ ${dinero(f.total)}.`);\n    if (!fechaValida(f.fecha))\n        poner(\"fecha\", \"error\", `La fecha «${f.fecha}» no es una fecha válida con formato AAAA-MM-DD.`);\n    else if (f.fecha > contexto.hoy)\n        poner(\"fecha\", \"error\", `La fecha ${f.fecha} es posterior a hoy (${contexto.hoy}).`);\n    else\n        poner(\"fecha\", \"ok\", `La fecha ${f.fecha} no es futura.`);\n    const emisorOk = controles.get(\"cuit_emisor\")?.resultado === \"ok\";\n    let clave = null;\n    if (emisorOk && comprobanteOk) {\n        clave = `${normalizarCuit(f.emisor.cuit)}-${String(f.puntoVenta).padStart(5, \"0\")}-${String(f.numero).padStart(8, \"0\")}`;\n        if (contexto.registradas.has(clave)) {\n            poner(\"duplicado\", \"error\", `La factura ya fue recibida y aprobada antes: el CUIT ${formatearCuit(f.emisor.cuit)} con punto de venta ${f.puntoVenta} y número ${f.numero} figura en el registro.`);\n        }\n        else {\n            poner(\"duplicado\", \"ok\", \"No hay otra factura aprobada con el mismo CUIT, punto de venta y número.\");\n        }\n    }\n    else {\n        poner(\"duplicado\", \"omitido\", \"No se pudo evaluar: falta un CUIT de emisor o un número de comprobante válidos.\");\n    }\n    return cerrar(comprobanteOk ? comprobanteTexto(f) : null, f.emisor.razonSocial, clave);\n}\nfunction armarAviso(resultado) {\n    if (resultado.estado === \"aprobada\")\n        return null;\n    const limpio = resultado.emisor === null ? \"\" : sinEspaciosDeMas(resultado.emisor);\n    const destinatario = limpio === \"\" ? null : limpio;\n    const referencia = resultado.comprobante === null ? \"la factura recibida\" : `la ${resultado.comprobante}`;\n    const lineas = resultado.errores.map((e, i) => `${i + 1}. ${e.mensaje}`);\n    const saludo = destinatario === null ? \"Estimados proveedores:\" : `Estimados ${destinatario}:`;\n    const cuerpo = [\n        saludo,\n        \"\",\n        `Al revisar ${referencia} encontramos ${resultado.errores.length === 1 ? \"una observación\" : `${resultado.errores.length} observaciones`} que impiden registrarla:`,\n        \"\",\n        ...lineas,\n        \"\",\n        \"Les pedimos que emitan nuevamente el comprobante con los datos corregidos y nos lo envíen. Mientras tanto no podremos incluirlo en el próximo pago.\",\n        \"\",\n        \"Saludos cordiales.\",\n        \"Administración de Comercial Ejemplo S.A.\",\n        \"\",\n        \"(Texto generado como borrador: nadie lo envió. Una persona lo revisa antes de mandarlo.)\",\n    ].join(\"\\n\");\n    return { destinatario, asunto: `Observaciones sobre ${referencia}`, cuerpo };\n}\nconst ACCIONES = {\n    aprobada: \"Factura registrada para el pago (simulado: no hay sistema contable conectado).\",\n    con_errores: \"Se arma un borrador de aviso al proveedor (no se envía a nadie).\",\n};\nfunction procesarFactura(entrada, contexto) {\n    const resultado = validarFactura(entrada, contexto);\n    return { ...resultado, aviso: armarAviso(resultado), accion: ACCIONES[resultado.estado] };\n}\n// ---- Fin de la lógica compartida ----\n\n// Registro de facturas aprobadas: persiste entre ejecuciones del flujo activo (no en las pruebas manuales del editor).\nconst registro = $getWorkflowStaticData('global');\nif (typeof registro.aprobadas !== 'object' || registro.aprobadas === null) registro.aprobadas = {};\n// Fecha de hoy en Argentina, formato AAAA-MM-DD.\nconst hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });\n// El cuerpo del POST llega en `body`; se trata como entrada hostil: validarFactura no lanza ante datos raros.\nconst entrada = $input.first().json.body;\nconst resultado = validarFactura(entrada, { hoy, registradas: new Set(Object.keys(registro.aprobadas)) });\nif (resultado.estado === 'aprobada' && resultado.clave !== null) registro.aprobadas[resultado.clave] = hoy;\nreturn [{ json: { ...resultado, aviso: null } }];"
+      },
+      "id": "5b0c1f6e-0002-4a10-9c11-000000000002",
+      "name": "Validar factura",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        200
+      ],
+      "notes": "Nueve controles: estructura, CUIT de emisor y receptor, comprobante, alícuotas, IVA contra el neto, total, fecha y duplicado."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5b0c1f6e-0003-4a10-9c11-0000000000c1",
+              "leftValue": "={{ $json.estado }}",
+              "rightValue": "aprobada",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5b0c1f6e-0003-4a10-9c11-000000000003",
+      "name": "¿Aprobada?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        200
+      ],
+      "notes": "Clasifica: sin errores va arriba; con algún error, abajo."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5b0c1f6e-0004-4a10-9c11-0000000000a1",
+              "name": "accion",
+              "value": "Factura registrada para el pago (simulado: no hay sistema contable conectado).",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "5b0c1f6e-0004-4a10-9c11-000000000004",
+      "name": "Marcar como aprobada",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        840,
+        80
+      ],
+      "notes": "Agrega la acción. En un caso real aquí iría la carga al sistema contable."
+    },
+    {
+      "parameters": {
+        "jsCode": "// ---- Generado desde src/validar.ts por scripts/generar-flujo.mjs: no editar a mano ----\n\"use strict\";\nconst ALICUOTAS_VALIDAS = [21, 10.5, 27];\nconst TIPOS_VALIDOS = [\"A\", \"B\", \"C\"];\nconst TOLERANCIA_CENTAVOS = 1;\nconst MAX_LINEAS_IVA = 10;\nconst MAX_TEXTO = 120;\nconst TITULOS = {\n    estructura: \"Estructura y tipos de datos\",\n    cuit_emisor: \"CUIT del emisor\",\n    cuit_receptor: \"CUIT del receptor\",\n    comprobante: \"Tipo, punto de venta y número\",\n    alicuotas: \"Alícuotas de IVA permitidas\",\n    iva_calculo: \"IVA coherente con el neto\",\n    total: \"Neto + IVA = total\",\n    fecha: \"Fecha no futura\",\n    duplicado: \"Factura no duplicada\",\n};\nconst ORDEN = [\n    \"estructura\",\n    \"cuit_emisor\",\n    \"cuit_receptor\",\n    \"comprobante\",\n    \"alicuotas\",\n    \"iva_calculo\",\n    \"total\",\n    \"fecha\",\n    \"duplicado\",\n];\nfunction normalizarCuit(texto) {\n    return texto.replace(/[\\s-]/g, \"\");\n}\nfunction cuitValido(texto) {\n    const cuit = normalizarCuit(texto);\n    if (!/^\\d{11}$/.test(cuit))\n        return false;\n    const pesos = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2];\n    let suma = 0;\n    for (let i = 0; i < 10; i++)\n        suma += Number(cuit[i]) * (pesos[i] ?? 0);\n    const resto = 11 - (suma % 11);\n    if (resto === 10)\n        return false;\n    const esperado = resto === 11 ? 0 : resto;\n    return esperado === Number(cuit[10]);\n}\nfunction formatearCuit(texto) {\n    const c = normalizarCuit(texto);\n    return /^\\d{11}$/.test(c) ? `${c.slice(0, 2)}-${c.slice(2, 10)}-${c.slice(10)}` : texto;\n}\nfunction centavos(importe) {\n    return Math.round(importe * 100);\n}\nfunction iguales(a, b) {\n    return Math.abs(centavos(a) - centavos(b)) <= TOLERANCIA_CENTAVOS;\n}\nfunction dinero(importe) {\n    const [entera = \"0\", decimales = \"00\"] = importe.toFixed(2).split(\".\");\n    return `${entera.replace(/\\B(?=(\\d{3})+(?!\\d))/g, \".\")},${decimales}`;\n}\nfunction sinEspaciosDeMas(texto) {\n    return texto.replace(/\\s+/g, \" \").trim();\n}\nfunction alicuotaTexto(alicuota) {\n    return String(alicuota).replace(\".\", \",\");\n}\nfunction esObjeto(x) {\n    return typeof x === \"object\" && x !== null && !Array.isArray(x);\n}\nfunction esTexto(x) {\n    return typeof x === \"string\" && x.length > 0 && x.length <= MAX_TEXTO;\n}\nfunction esImporte(x) {\n    return typeof x === \"number\" && Number.isFinite(x) && x >= 0 && x < 1e13;\n}\nfunction fechaValida(texto) {\n    const m = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(texto);\n    if (m === null)\n        return false;\n    const [anio, mes, dia] = [Number(m[1]), Number(m[2]), Number(m[3])];\n    const d = new Date(Date.UTC(anio, mes - 1, dia));\n    return d.getUTCFullYear() === anio && d.getUTCMonth() === mes - 1 && d.getUTCDate() === dia;\n}\nfunction comprobanteTexto(f) {\n    const pv = String(f.puntoVenta).padStart(4, \"0\");\n    const num = String(f.numero).padStart(8, \"0\");\n    return `Factura ${f.tipo} ${pv}-${num}`;\n}\nfunction revisarEstructura(x) {\n    if (!esObjeto(x))\n        return [\"La entrada no es un objeto JSON con los datos de la factura.\"];\n    const problemas = [];\n    for (const parte of [\"emisor\", \"receptor\"]) {\n        const p = x[parte];\n        if (!esObjeto(p)) {\n            problemas.push(`Falta el bloque «${parte}».`);\n            continue;\n        }\n        if (typeof p[\"cuit\"] !== \"string\" || p[\"cuit\"].length === 0 || p[\"cuit\"].length > 20) {\n            problemas.push(`«${parte}.cuit» tiene que ser un texto de hasta 20 caracteres.`);\n        }\n        if (!esTexto(p[\"razonSocial\"])) {\n            problemas.push(`«${parte}.razonSocial» tiene que ser un texto de 1 a ${MAX_TEXTO} caracteres.`);\n        }\n    }\n    if (typeof x[\"tipo\"] !== \"string\" || x[\"tipo\"].length > MAX_TEXTO) {\n        problemas.push(`«tipo» tiene que ser un texto de hasta ${MAX_TEXTO} caracteres.`);\n    }\n    if (typeof x[\"puntoVenta\"] !== \"number\" || !Number.isFinite(x[\"puntoVenta\"])) {\n        problemas.push(\"«puntoVenta» tiene que ser un número.\");\n    }\n    if (typeof x[\"numero\"] !== \"number\" || !Number.isFinite(x[\"numero\"]))\n        problemas.push(\"«numero» tiene que ser un número.\");\n    if (typeof x[\"fecha\"] !== \"string\" || x[\"fecha\"].length > 20)\n        problemas.push(\"«fecha» tiene que ser un texto «AAAA-MM-DD».\");\n    if (!esImporte(x[\"neto\"]))\n        problemas.push(\"«neto» tiene que ser un importe numérico mayor o igual que cero.\");\n    if (!esImporte(x[\"total\"]))\n        problemas.push(\"«total» tiene que ser un importe numérico mayor o igual que cero.\");\n    const iva = x[\"iva\"];\n    if (!Array.isArray(iva)) {\n        problemas.push(\"«iva» tiene que ser una lista (vacía si no hay IVA discriminado).\");\n    }\n    else if (iva.length > MAX_LINEAS_IVA) {\n        problemas.push(`«iva» admite hasta ${MAX_LINEAS_IVA} líneas.`);\n    }\n    else {\n        iva.forEach((linea, i) => {\n            const ok = esObjeto(linea) &&\n                typeof linea[\"alicuota\"] === \"number\" &&\n                Number.isFinite(linea[\"alicuota\"]) &&\n                esImporte(linea[\"base\"]) &&\n                esImporte(linea[\"importe\"]);\n            if (!ok)\n                problemas.push(`La línea ${i + 1} de «iva» necesita «alicuota», «base» e «importe» numéricos.`);\n        });\n    }\n    return problemas;\n}\nfunction validarFactura(entrada, contexto) {\n    const controles = new Map();\n    const poner = (codigo, resultado, detalle) => {\n        controles.set(codigo, { codigo, titulo: TITULOS[codigo], resultado, detalle });\n    };\n    const cerrar = (comprobante, emisor, clave) => {\n        const lista = ORDEN.map((codigo) => controles.get(codigo));\n        const errores = lista\n            .filter((c) => c.resultado === \"error\")\n            .map((c) => ({ codigo: c.codigo, mensaje: c.detalle }));\n        return { estado: errores.length === 0 ? \"aprobada\" : \"con_errores\", comprobante, emisor, clave, controles: lista, errores };\n    };\n    const problemas = revisarEstructura(entrada);\n    if (problemas.length > 0) {\n        poner(\"estructura\", \"error\", problemas.join(\" \"));\n        for (const codigo of ORDEN)\n            if (codigo !== \"estructura\")\n                poner(codigo, \"omitido\", \"No se pudo evaluar: la estructura no es válida.\");\n        return cerrar(null, null, null);\n    }\n    poner(\"estructura\", \"ok\", \"Los campos están completos y con el tipo esperado.\");\n    const f = entrada;\n    for (const [codigo, rol, parte] of [\n        [\"cuit_emisor\", \"emisor\", f.emisor],\n        [\"cuit_receptor\", \"receptor\", f.receptor],\n    ]) {\n        if (cuitValido(parte.cuit))\n            poner(codigo, \"ok\", `El CUIT ${formatearCuit(parte.cuit)} es válido.`);\n        else\n            poner(codigo, \"error\", `El CUIT del ${rol} (${parte.cuit}) no es válido: el dígito verificador no coincide o el formato es incorrecto.`);\n    }\n    const fallas = [];\n    if (!TIPOS_VALIDOS.includes(f.tipo))\n        fallas.push(`el tipo «${f.tipo}» no es A, B ni C`);\n    if (!Number.isInteger(f.puntoVenta) || f.puntoVenta < 1 || f.puntoVenta > 99999) {\n        fallas.push(\"el punto de venta tiene que ser un entero entre 1 y 99999\");\n    }\n    if (!Number.isInteger(f.numero) || f.numero < 1 || f.numero > 99999999) {\n        fallas.push(\"el número tiene que ser un entero entre 1 y 99999999\");\n    }\n    const comprobanteOk = fallas.length === 0;\n    if (comprobanteOk)\n        poner(\"comprobante\", \"ok\", `Comprobante ${comprobanteTexto(f)}.`);\n    else\n        poner(\"comprobante\", \"error\", `Comprobante mal identificado: ${fallas.join(\"; \")}.`);\n    const malas = f.iva.filter((l) => !ALICUOTAS_VALIDAS.includes(l.alicuota)).map((l) => `${alicuotaTexto(l.alicuota)} %`);\n    const alicuotasOk = malas.length === 0;\n    if (alicuotasOk)\n        poner(\"alicuotas\", \"ok\", \"Todas las alícuotas son 21 %, 10,5 % o 27 %.\");\n    else\n        poner(\"alicuotas\", \"error\", `Alícuota no permitida (${malas.join(\", \")}): solo se admiten 21 %, 10,5 % y 27 %.`);\n    if (!alicuotasOk) {\n        poner(\"iva_calculo\", \"omitido\", \"No se pudo evaluar: hay alícuotas no permitidas.\");\n    }\n    else if (f.tipo === \"C\") {\n        if (f.iva.length === 0)\n            poner(\"iva_calculo\", \"ok\", \"La factura C no discrimina IVA, como corresponde.\");\n        else\n            poner(\"iva_calculo\", \"error\", \"Una factura C no puede discriminar IVA: la lista «iva» tiene que estar vacía.\");\n    }\n    else if (f.iva.length === 0) {\n        poner(\"iva_calculo\", \"error\", `Una factura ${f.tipo} tiene que discriminar al menos una línea de IVA.`);\n    }\n    else {\n        const detalles = [];\n        const sumaBases = f.iva.reduce((acc, l) => acc + centavos(l.base), 0);\n        if (Math.abs(sumaBases - centavos(f.neto)) > TOLERANCIA_CENTAVOS) {\n            detalles.push(`las bases suman $ ${dinero(sumaBases / 100)} y el neto es $ ${dinero(f.neto)}`);\n        }\n        for (const l of f.iva) {\n            const esperado = (centavos(l.base) * l.alicuota) / 100 / 100;\n            if (!iguales(l.importe, esperado)) {\n                detalles.push(`el IVA al ${alicuotaTexto(l.alicuota)} % sobre $ ${dinero(l.base)} debería ser $ ${dinero(esperado)} y figura $ ${dinero(l.importe)}`);\n            }\n        }\n        if (detalles.length === 0)\n            poner(\"iva_calculo\", \"ok\", \"Las bases suman el neto y cada importe de IVA corresponde a su alícuota.\");\n        else\n            poner(\"iva_calculo\", \"error\", `El IVA no es coherente con el neto: ${detalles.join(\"; \")}.`);\n    }\n    const sumaIva = f.iva.reduce((acc, l) => acc + centavos(l.importe), 0);\n    const calculado = (centavos(f.neto) + sumaIva) / 100;\n    if (iguales(calculado, f.total))\n        poner(\"total\", \"ok\", `Neto $ ${dinero(f.neto)} + IVA $ ${dinero(sumaIva / 100)} = $ ${dinero(f.total)}.`);\n    else\n        poner(\"total\", \"error\", `El total no cierra: neto $ ${dinero(f.neto)} + IVA $ ${dinero(sumaIva / 100)} da $ ${dinero(calculado)} y la factura dice $ ${dinero(f.total)}.`);\n    if (!fechaValida(f.fecha))\n        poner(\"fecha\", \"error\", `La fecha «${f.fecha}» no es una fecha válida con formato AAAA-MM-DD.`);\n    else if (f.fecha > contexto.hoy)\n        poner(\"fecha\", \"error\", `La fecha ${f.fecha} es posterior a hoy (${contexto.hoy}).`);\n    else\n        poner(\"fecha\", \"ok\", `La fecha ${f.fecha} no es futura.`);\n    const emisorOk = controles.get(\"cuit_emisor\")?.resultado === \"ok\";\n    let clave = null;\n    if (emisorOk && comprobanteOk) {\n        clave = `${normalizarCuit(f.emisor.cuit)}-${String(f.puntoVenta).padStart(5, \"0\")}-${String(f.numero).padStart(8, \"0\")}`;\n        if (contexto.registradas.has(clave)) {\n            poner(\"duplicado\", \"error\", `La factura ya fue recibida y aprobada antes: el CUIT ${formatearCuit(f.emisor.cuit)} con punto de venta ${f.puntoVenta} y número ${f.numero} figura en el registro.`);\n        }\n        else {\n            poner(\"duplicado\", \"ok\", \"No hay otra factura aprobada con el mismo CUIT, punto de venta y número.\");\n        }\n    }\n    else {\n        poner(\"duplicado\", \"omitido\", \"No se pudo evaluar: falta un CUIT de emisor o un número de comprobante válidos.\");\n    }\n    return cerrar(comprobanteOk ? comprobanteTexto(f) : null, f.emisor.razonSocial, clave);\n}\nfunction armarAviso(resultado) {\n    if (resultado.estado === \"aprobada\")\n        return null;\n    const limpio = resultado.emisor === null ? \"\" : sinEspaciosDeMas(resultado.emisor);\n    const destinatario = limpio === \"\" ? null : limpio;\n    const referencia = resultado.comprobante === null ? \"la factura recibida\" : `la ${resultado.comprobante}`;\n    const lineas = resultado.errores.map((e, i) => `${i + 1}. ${e.mensaje}`);\n    const saludo = destinatario === null ? \"Estimados proveedores:\" : `Estimados ${destinatario}:`;\n    const cuerpo = [\n        saludo,\n        \"\",\n        `Al revisar ${referencia} encontramos ${resultado.errores.length === 1 ? \"una observación\" : `${resultado.errores.length} observaciones`} que impiden registrarla:`,\n        \"\",\n        ...lineas,\n        \"\",\n        \"Les pedimos que emitan nuevamente el comprobante con los datos corregidos y nos lo envíen. Mientras tanto no podremos incluirlo en el próximo pago.\",\n        \"\",\n        \"Saludos cordiales.\",\n        \"Administración de Comercial Ejemplo S.A.\",\n        \"\",\n        \"(Texto generado como borrador: nadie lo envió. Una persona lo revisa antes de mandarlo.)\",\n    ].join(\"\\n\");\n    return { destinatario, asunto: `Observaciones sobre ${referencia}`, cuerpo };\n}\nconst ACCIONES = {\n    aprobada: \"Factura registrada para el pago (simulado: no hay sistema contable conectado).\",\n    con_errores: \"Se arma un borrador de aviso al proveedor (no se envía a nadie).\",\n};\nfunction procesarFactura(entrada, contexto) {\n    const resultado = validarFactura(entrada, contexto);\n    return { ...resultado, aviso: armarAviso(resultado), accion: ACCIONES[resultado.estado] };\n}\n// ---- Fin de la lógica compartida ----\n\nconst resultado = $input.first().json;\nreturn [{ json: { ...resultado, aviso: armarAviso(resultado), accion: ACCIONES[resultado.estado] } }];"
+      },
+      "id": "5b0c1f6e-0005-4a10-9c11-000000000005",
+      "name": "Armar aviso al proveedor",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        320
+      ],
+      "notes": "Arma el borrador con la lista de errores. No se envía: no hay correo conectado."
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {}
+      },
+      "id": "5b0c1f6e-0006-4a10-9c11-000000000006",
+      "name": "Responder",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        200
+      ],
+      "notes": "Devuelve el resultado como JSON a quien hizo el POST."
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Recibir factura": {
+      "main": [
+        [
+          {
+            "node": "Validar factura",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar factura": {
+      "main": [
+        [
+          {
+            "node": "¿Aprobada?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Aprobada?": {
+      "main": [
+        [
+          {
+            "node": "Marcar como aprobada",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Armar aviso al proveedor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcar como aprobada": {
+      "main": [
+        [
+          {
+            "node": "Responder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Armar aviso al proveedor": {
+      "main": [
+        [
+          {
+            "node": "Responder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "5b0c1f6e-0000-4a10-9c11-00000000ffff",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "id": "demoFacturasFicticias",
+  "tags": []
+}

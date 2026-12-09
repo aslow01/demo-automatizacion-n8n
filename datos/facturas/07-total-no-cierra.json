@@ -1,0 +1,23 @@
+{
+  "emisor": {
+    "cuit": "30-70000007-5",
+    "razonSocial": "Panificadora Muestra S.R.L."
+  },
+  "receptor": {
+    "cuit": "30-70000010-5",
+    "razonSocial": "Comercial Ejemplo S.A."
+  },
+  "tipo": "A",
+  "puntoVenta": 5,
+  "numero": 889,
+  "fecha": "2026-11-25",
+  "neto": 90000,
+  "iva": [
+    {
+      "alicuota": 21,
+      "base": 90000,
+      "importe": 18900
+    }
+  ],
+  "total": 118900
+}

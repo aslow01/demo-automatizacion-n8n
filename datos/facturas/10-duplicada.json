@@ -1,0 +1,23 @@
+{
+  "emisor": {
+    "cuit": "30-70000001-6",
+    "razonSocial": "Tornillos de Mentira S.R.L."
+  },
+  "receptor": {
+    "cuit": "30-70000010-5",
+    "razonSocial": "Comercial Ejemplo S.A."
+  },
+  "tipo": "A",
+  "puntoVenta": 1,
+  "numero": 1001,
+  "fecha": "2026-11-04",
+  "neto": 125000,
+  "iva": [
+    {
+      "alicuota": 21,
+      "base": 125000,
+      "importe": 26250
+    }
+  ],
+  "total": 151250
+}

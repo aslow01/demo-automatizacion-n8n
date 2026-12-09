@@ -1,0 +1,28 @@
+{
+  "emisor": {
+    "cuit": "30-70000002-4",
+    "razonSocial": "Imprenta Ejemplo S.A."
+  },
+  "receptor": {
+    "cuit": "30-70000010-5",
+    "razonSocial": "Comercial Ejemplo S.A."
+  },
+  "tipo": "A",
+  "puntoVenta": 2,
+  "numero": 4580,
+  "fecha": "2026-11-10",
+  "neto": 100000,
+  "iva": [
+    {
+      "alicuota": 21,
+      "base": 80000,
+      "importe": 16800
+    },
+    {
+      "alicuota": 10.5,
+      "base": 20000,
+      "importe": 2100
+    }
+  ],
+  "total": 118900
+}

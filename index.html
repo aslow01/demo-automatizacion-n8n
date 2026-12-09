@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Automatización de facturas con n8n · demo con datos ficticios</title>
+    <meta name="description" content="Un flujo de n8n que valida facturas (CUIT, IVA, total, fecha, duplicados), las clasifica y arma el aviso al proveedor. Se ejecuta aquí, con datos ficticios." />
+    <link rel="canonical" href="https://automatizacion.matiasormeno.com.ar/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:url" content="https://automatizacion.matiasormeno.com.ar/" />
+    <meta property="og:title" content="Automatización de facturas con n8n · demo con datos ficticios" />
+    <meta property="og:description" content="Un flujo de n8n que valida facturas (CUIT, IVA, total, fecha, duplicados), las clasifica y arma el aviso al proveedor. Se ejecuta aquí, con datos ficticios." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231f3fd1'/%3E%3Cpath d='M7 16h6m6 0h6M13 16l6-6m-6 6l6 6' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/estilos.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="saltar" href="#principal">Saltar al contenido</a>
+
+    <header class="barra">
+      <div class="barra-in">
+        <p class="marca"><span class="marca-sello" aria-hidden="true">⇢</span> Automatización de facturas</p>
+        <nav class="barra-enlaces" aria-label="Enlaces del proyecto">
+          <a id="enlace-flujo" href="#" download="facturas.json">Flujo (JSON)</a>
+          <a id="enlace-repo" href="#" rel="noopener noreferrer">Código</a>
+          <button id="tema" type="button" class="boton-chico">Claro / oscuro</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="principal">
+      <section class="portada" aria-labelledby="t-portada">
+        <p class="sello">Datos ficticios</p>
+        <h1 id="t-portada">Automatización de facturas con n8n</h1>
+        <p class="bajada">Una factura entra por un webhook. El flujo la revisa con nueve controles y decide: <strong>aprobada</strong>, o <strong>con errores</strong> y un borrador de aviso al proveedor.</p>
+        <ul class="cifras" aria-label="Datos del flujo">
+          <li><strong>6</strong> nodos</li>
+          <li><strong>9</strong> controles</li>
+          <li><strong>0</strong> credenciales ni servicios externos</li>
+        </ul>
+        <p class="hecho-con"><a href="https://n8n.io" rel="noopener noreferrer" class="chip-n8n"><span class="punto-n8n" aria-hidden="true"></span>Hecho con n8n</a> <span>El flujo se importa en n8n; esta página corre la misma validación en su navegador.</span></p>
+      </section>
+
+      <section class="taller" aria-labelledby="t-taller">
+        <h2 id="t-taller">1. Elegir una factura y ejecutarla</h2>
+        <div class="taller-grilla">
+          <fieldset class="selector-caja">
+            <legend>Facturas de ejemplo (12)</legend>
+            <div id="selector" class="selector"></div>
+            <p class="registro">Registro de aprobadas en esta pestaña: <strong id="registro-n">0</strong>
+              <button id="vaciar" type="button" class="boton-chico">Vaciar registro</button></p>
+            <p class="nota">Si una factura ya aprobada se ejecuta de nuevo, el flujo la rechaza por duplicada: así funciona el control con el registro del flujo real.</p>
+          </fieldset>
+          <div class="ficha-caja">
+            <div id="ficha" class="ficha"></div>
+            <div class="acciones">
+              <button id="ejecutar" type="button" class="boton primario">Ejecutar</button>
+              <button id="ejecutar-todas" type="button" class="boton">Ejecutar las 12 en orden</button>
+            </div>
+            <p id="resumen-lote" class="nota" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="recorrido" aria-labelledby="t-flujo">
+        <h2 id="t-flujo">2. Recorrido por el flujo</h2>
+        <p class="nota">Dibujado a partir del mismo <a id="enlace-json-repo" href="#" rel="noopener noreferrer">JSON que se importa en n8n</a>. Los nodos por los que pasa la factura se marcan a medida que se ejecutan.</p>
+        <div id="diagrama" class="diagrama-caja"></div>
+        <ol id="pasos" class="pasos" aria-label="Recorrido"></ol>
+      </section>
+
+      <section class="resultado-sec" aria-labelledby="t-res">
+        <h2 id="t-res">3. Resultado</h2>
+        <div id="resultado" class="resultado"></div>
+        <p id="estado-vivo" class="solo-lectores" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="reales" aria-labelledby="t-reales">
+        <h2 id="t-reales">4. Ejecuciones reales en n8n</h2>
+        <p id="reales-meta" class="nota"></p>
+        <table class="tabla-reales">
+          <caption class="solo-lectores">Respuestas reales del webhook de n8n para las 12 facturas</caption>
+          <thead>
+            <tr><th scope="col">N.º</th><th scope="col">Factura</th><th scope="col">Respuesta de n8n</th><th scope="col">Errores</th><th scope="col">HTTP / tiempo</th><th scope="col">Coincide con esta página</th></tr>
+          </thead>
+          <tbody id="reales-cuerpo"></tbody>
+        </table>
+      </section>
+
+      <section class="uso" aria-labelledby="t-uso">
+        <h2 id="t-uso">Cómo usarlo</h2>
+        <ol>
+          <li>Descargue el flujo con «Flujo (JSON)», en la barra superior, e impórtelo en n8n: <em>Workflows → Import from file</em>.</li>
+          <li>Active el flujo y, desde el repositorio clonado, envíe una factura: <code>curl -X POST -H "Content-Type: application/json" -d @datos/facturas/01-aprobada-a-21.json http://127.0.0.1:5678/webhook/factura</code></li>
+          <li>El detalle, los tests y la licencia están en el <a id="enlace-repo-pie" href="#" rel="noopener noreferrer">repositorio</a>.</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <p>Concebida, diseñada y verificada por Matías Ariel Ormeño; desarrollada con IA.</p>
+      <p>Código propio bajo licencia MIT. <a href="https://n8n.io" rel="noopener noreferrer">n8n</a> es una marca y un producto de n8n GmbH, con su propia licencia (Sustainable Use License); este sitio solo publica el JSON de un flujo y no incluye su código. Todos los datos de esta demo son inventados.</p>
+    </footer>
+  </body>
+</html>

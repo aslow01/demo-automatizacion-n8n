@@ -1,0 +1,23 @@
+{
+  "emisor": {
+    "cuit": "30-70000011-3",
+    "razonSocial": "Ferretería Imaginaria S.R.L."
+  },
+  "receptor": {
+    "cuit": "30-70000010-6",
+    "razonSocial": "Comercial Ejemplo S.A."
+  },
+  "tipo": "C",
+  "puntoVenta": 7,
+  "numero": 12,
+  "fecha": "2026-12-01",
+  "neto": 15000,
+  "iva": [
+    {
+      "alicuota": 21,
+      "base": 15000,
+      "importe": 3150
+    }
+  ],
+  "total": 20000
+}
